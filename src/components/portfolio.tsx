@@ -1,10 +1,10 @@
 import '../App.css'
 
-export const MyPortfolio = (props) => {
+export default function Portfolio() {
     return (
         <div>
-            <p>{props.name}</p>
-            <p>{props.lastname}</p>
+            <p className="first-name">JAMES BENIDICT</p>
+            <p className="last-name">NICDAO</p>
         </div>
     )
 }

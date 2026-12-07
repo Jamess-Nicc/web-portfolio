@@ -1,13 +1,12 @@
-import { MyPortfolio } from "./components/portfolio"
+import Portfolio from "./components/portfolio";
+import Navbar from "./components/navbar";
 
 
-function App() {
+export default function App() {
   return (
-    <>
-      <MyPortfolio name = {"James"} />
-      <MyPortfolio lastname = {"Nicdao"} />
-    </>
-  )
+    <div>
+      <Navbar />
+      <Portfolio />
+    </div>
+  );
 }
-
-export default App;
