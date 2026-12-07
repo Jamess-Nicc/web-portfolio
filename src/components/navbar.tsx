@@ -1,6 +1,6 @@
 export default function Navbar() {
     return (
-    <div className="container-1">
+    <div>
         <nav>
             <ul>
                 <li><a href="">My Resume</a></li>
@@ -9,6 +9,6 @@ export default function Navbar() {
             </ul>
         </nav>
     </div>
-    );
+    )
 }
 
