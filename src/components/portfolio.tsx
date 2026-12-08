@@ -7,6 +7,7 @@ interface PorfolioProps {
 }
 
 
+
 export default function Portfolio({ onLaunch }: PorfolioProps) {
      const [view, setView] = useState("portfolio")
 
@@ -17,21 +18,21 @@ export default function Portfolio({ onLaunch }: PorfolioProps) {
         <div className="relative h-screen overflow-hidden">
             <div className="pointer-events-none relative z-10 p-10 m-10">
 
-                <div className="flex flex-row items-center p-1 px-5 bg-[#576789] rounded-[40px] inline-flex gap-3 mt-30">
+                <div className="animate-pop-up delay-1 flex flex-row items-center p-1 px-5 bg-[#576789] rounded-[40px] inline-flex gap-3 mt-30">
                     <p className="text-[#EEF2F6] text-[15px] px-5">Full Stack Developer</p>
                     <p className="text-[#EEF2F6] text-[15px] px-5" >AI Automation Developer</p>
                 </div>
 
-                <p className="text-[#EEF2F6] text-[70px] m-5 font-semibold">JAMES BENIDICT</p>
-                <p className="text-[#38B27E] text-[70px] m-5 font-semibold">NICDAO</p>
-                <p className="text-[#EEF2F6] text-[20px] m-5 font-semibold">Modern problems require <span className="text-[#38B27E]">innovative solutions.</span><br /> 
+                <p className="animate-pop-up delay-2 text-[#EEF2F6] text-[70px] m-5 font-semibold">JAMES BENIDICT</p>
+                <p className="animate-pop-up delay-2 text-[#38B27E] text-[70px] m-5 font-semibold">NICDAO</p>
+                <p className="animate-pop-up delay-3 text-[#EEF2F6] text-[20px] m-5 font-semibold">Modern problems require <span className="text-[#38B27E]">innovative solutions.</span><br /> 
                 And <span className="text-[#38B27E]">I am</span> that <span className="text-[#38B27E]"> innovative solution</span></p>
 
             </div>
             
         
             {/* DECORATIVE DESKTOP SETUP */}
-            <div className="pointer-events-none absolute inset-0 mr-75 origin-center scale-140">
+            <div className="animate-pop-up delay-4 pointer-events-none absolute inset-0 mr-75 origin-center scale-140">
             
             {/* DESK SMALL ACCESSORY (Top right of desk) */}
             <div className="absolute bottom-[28%] right-[9%] h-[8px] w-[28px] rounded-t-sm bg-[#080D1A]" />

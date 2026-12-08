@@ -16,3 +16,36 @@ html, body {
     font-family: "Jockey One", sans-serif;
   }
 }
+
+
+@import "tailwindcss";
+
+@keyframes popUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-up {
+  opacity: 0; 
+  animation: popUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.25s;
+}
+.delay-3 {
+  animation-delay: 0.4s;
+}
+.delay-4 {
+  animation-delay: 0.55s;
+}

@@ -1,6 +1,6 @@
 export default function Navbar() {
     return (
-    <header className="flex flex-row items-center justify-between pt-10 px-12">
+    <header className="animate-pop-up delay-1 flex flex-row items-center justify-between pt-10 px-12">
         <div className="flex items-center gap-4">
             <img className="w-8 h-8 object-contain" src="" alt="Icon Placeholder" />
             <p className="text-[#EEF2F6] text-[21px]">James Benidict</p>
