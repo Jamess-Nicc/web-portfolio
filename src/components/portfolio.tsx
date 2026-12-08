@@ -1,7 +1,18 @@
 import '../App.css'
 import { useState } from 'react';
+import Desktop from './desktop';
 
-export default function Portfolio() {
+interface PorfolioProps {
+    onLaunch: () => void;
+}
+
+
+export default function Portfolio({ onLaunch }: PorfolioProps) {
+     const [view, setView] = useState("portfolio")
+
+     if (view === "desktop") {
+        return <Desktop onBack={() => setView("portfolio")} />  
+     }
     return (
         <div className="relative h-screen overflow-hidden">
             <div className="pointer-events-none relative z-10 p-10 m-10">
@@ -62,7 +73,8 @@ export default function Portfolio() {
                 {/* LAUNCH BUTTON (pointer-events-auto enables clicking & hovering) */}
                 <button
                     type="button"
-                    className=" text-[#EEF2F6] pointer-events-auto relative z-10 cursor-pointer rounded-full bg-[#269C77] px-6 py-1.5 text-[13px] font-bold text-[#071913] shadow-[0_0_20px_rgba(38,156,119,0.45)] transition-all duration-200 hover:scale-110 hover:bg-[#2eb88d] hover:shadow-[0_0_28px_rgba(38,156,119,0.75)] active:scale-105"
+                    onClick={onLaunch}
+                    className={`${view === "desktop" ? "text-[#EEF2F6]" : "text-[#071913]"} pointer-events-auto relative z-10 cursor-pointer rounded-full bg-[#269C77] px-6 py-1.5 text-[13px] font-bold shadow-[0_0_20px_rgba(38,156,119,0.45)] transition-all duration-200 hover:scale-110 hover:bg-[#2eb88d] hover:shadow-[0_0_28px_rgba(38,156,119,0.75)] active:scale-105`}
                 >
                     Launch Projects
                 </button>
