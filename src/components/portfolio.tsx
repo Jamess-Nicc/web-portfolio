@@ -3,11 +3,16 @@ import '../App.css'
 export default function Portfolio() {
     return (
         <div>
-            <div className='border-0 bg-[#DF2337] p-10 rounded-[30px] m-10'>
-                <p className="text-white text-[19px]">Full Stack Developer</p>
-                <p className='text-white text-[19px]'>AI Automation Developer</p>
-                <p className="text-white text-[40px] m-5">JAMES BENIDICT</p>
-                <p className='text-[#400202] text-[40px] m-5'>NICDAO</p>
+            <div className="p-10 m-10">
+
+                <div className="">
+                    <p className="text-[#EEF2F6] text-[19px]">Full Stack Developer</p>
+                    <p className='text-[#EEF2F6] text-[19px]'>AI Automation Developer</p>
+                </div>
+
+                <p className="text-[#EEF2F6] text-[40px] m-5 font-semibold">JAMES BENIDICT</p>
+                <p className='text-[#38B27E] text-[40px] m-5 font-semibold'>NICDAO</p>
+
             </div>
 
             <div>
