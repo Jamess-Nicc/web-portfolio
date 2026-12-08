@@ -1,8 +1,24 @@
+import {useState, useEffect} from "react";
+
 interface DesktopProps {
   onBack: () => void;
 }
 
 export default function Desktop({ onBack }: DesktopProps) {
+    const [time, setTime] = useState("")
+
+    useEffect(() => {
+        const updateClock = () => {
+            const now = new Date();
+            setTime(
+                now.toLocaleTimeString([], {
+                    hour: "numeric",
+                    minute: "2-digit"
+                })
+            )
+        }
+    });
+
   return (
     <div className=" pl-12 pt-10 flex flex-col items-start h-screen w-screen overflow-hidden bg-[#0A1320] p-8 text-[#EEF2F6]">
     
@@ -12,7 +28,7 @@ export default function Desktop({ onBack }: DesktopProps) {
         className="w-36 group flex flex-col items-center gap-2.5 focus:outline-none"
       >
  
-        <div className=" h-24 w-24 rounded-[26px] bg-[#2D9B73] shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95  mt-3" />
+        <div className=" h-20 w-20 rounded-[26px] bg-[#2D9B73] shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95  mt-3" />
 
  
         <span className="text-center text-sm font-bold tracking-wide text-white">
@@ -26,7 +42,7 @@ export default function Desktop({ onBack }: DesktopProps) {
         className="w-36 group flex flex-col items-center gap-2.5 focus:outline-none"
       >
  
-        <div className="h-24 w-24 rounded-[26px] bg-[#2D9B73] shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95 mt-7" />
+        <div className="h-20 w-20 rounded-[26px] bg-[#2D9B73] shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95 mt-7" />
 
  
         <span className="text-sm font-bold tracking-wide text-white">
@@ -40,7 +56,7 @@ export default function Desktop({ onBack }: DesktopProps) {
         className="w-36 group flex flex-col items-center gap-2.5 focus:outline-none"
       >
  
-        <div className="h-24 w-24 rounded-[26px] bg-[#2D9B73] shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95 mt-7" />
+        <div className="h-20 w-20 rounded-[26px] bg-[#2D9B73] shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95 mt-7" />
 
  
         <span className="text-sm font-bold tracking-wide text-white">
@@ -54,22 +70,70 @@ export default function Desktop({ onBack }: DesktopProps) {
         className="w-36 group flex flex-col items-center gap-2.5 focus:outline-none"
       >
  
-        <div className="h-24 w-24 rounded-[26px] bg-[#2D9B73] shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95 mt-7" />
+        <div className="h-20 w-20 rounded-[26px] bg-[#2D9B73] shadow-lg transition-transform duration-200 group-hover:scale-105 group-active:scale-95 mt-7" />
 
  
         <span className="text-sm font-bold tracking-wide text-white">
           AI Document / URL <br />Summarizer Project
         </span>
       </button>
-      
 
-      <button
-        type="button"
-        onClick={onBack}
-        className="fixed bottom-6 right-6 cursor-pointer rounded-full bg-[#269C77] px-5 py-1.5 text-sm font-bold text-[#071913] transition hover:bg-[#2eb88d]"
-      >
-        Back to Portfolio
-      </button>
+
+      <footer className="fixed bottom-0 left-0 right-0 z-50 flex h-16 w-full items-center justify-between bg-[#4B5873] px-6 shadow-2xl">
+        <div className="flex flex-col gap-1.5">
+            <div className="flex items-center gap-1">
+                <span className="h-3 w-3 rounded-[2px] bg-[#2CE69B]"></span>
+                <span className="h-3 w-6 rounded-[2px] bg-[#E2E8F0]"></span>
+            </div>
+
+            <div className="flex items-center gap-1">
+                <span className="h-3 w-6 rounded-[2px] bg-[#E2E8F0]" />
+                <span className="h-3 w-3 rounded-[2px] bg-[#2CE69B]" />
+            </div>
+        </div>
+
+        <div className="flex items-center gap-6">
+            <button
+            type="button"
+            onClick={onBack}
+            className="flex h-12 w-14 cursor-pointer flex-col items-center justify-center rounded-2xl bg-[#EAECEF] text-[#0A1320] shadow transition-transform duration-150 hover:scale-105 active:scale-95"
+          >
+            <span className="text-lg leading-none font-black">X</span>
+            <span className="mt-0.5 text-[9px] leading-none font-extrabold tracking-wider">
+              EXIT
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => console.log("Dock slot 1 clicked")}
+            className="h-12 w-14 cursor-pointer rounded-2xl bg-[#EAECEF] shadow transition-transform duration-150 hover:scale-105 active:scale-95"
+          />
+
+          <button
+            type="button"
+            onClick={() => console.log("Dock slot 2 clicked")}
+            className="h-12 w-14 cursor-pointer rounded-2xl bg-[#EAECEF] shadow transition-transform duration-150 hover:scale-105 active:scale-95"
+          />
+        </div>
+          <div className="flex items-center gap-4 text-white">
+
+            <svg
+            className="h-5 w-5 text-[#E2E8F0]"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9zM1.5 10l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.4L22.5 10C19.7 7.5 16 6 12 6S4.3 7.5 1.5 10z" />
+          </svg>
+
+          <div className="flex h-3.5 w-11 overflow-hidden rounded-full bg-[#CBD5E1]">
+            <div className="h-full w-3/4 rounded-full bg-[#2CE69B]" />
+          </div>
+          <span className="text-sm font-bold tracking-wide text-white">
+            {time || "6:07 AM"}
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }
