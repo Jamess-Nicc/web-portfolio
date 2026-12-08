@@ -24,7 +24,8 @@ export default function Portfolio({ onLaunch }: PorfolioProps) {
 
                 <p className="text-[#EEF2F6] text-[70px] m-5 font-semibold">JAMES BENIDICT</p>
                 <p className="text-[#38B27E] text-[70px] m-5 font-semibold">NICDAO</p>
-                <p className="text-[#38B27E] text-[70px] m-5 font-semibold"></p>
+                <p className="text-[#EEF2F6] text-[20px] m-5 font-semibold">Modern problems require <span className="text-[#38B27E]">innovative solutions.</span><br /> 
+                And <span className="text-[#38B27E]">I am</span> that <span className="text-[#38B27E]"> innovative solution</span></p>
 
             </div>
             
