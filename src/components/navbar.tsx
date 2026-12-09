@@ -17,7 +17,7 @@ export default function Navbar() {
     <div>
         <header className="animate-pop-up delay-1 flex flex-row items-center justify-between pt-10 px-12">
             <div className="flex items-center gap-4">
-                <img className="w-8 h-8 object-contain" src="" alt="Icon Placeholder" />
+                <img className="w-20 h-20 object-contain" src="/James_Nicdao_Logo.png" alt="Icon of James Nicdoa" />
                 <p className="text-[#EEF2F6] text-[21px]">James Benidict</p>
             </div>
 
