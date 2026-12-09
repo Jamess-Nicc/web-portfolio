@@ -98,7 +98,7 @@ export default function Desktop({ onBack }: DesktopProps) {
 
         {activeproject === "adna" && (
           <div> 
-            <p className="text-slate-300">Details, tech stack, and demo links here.</p>
+            <p className="text-slate-300">This project is currently under development, please check again next time!</p>
           </div>
         )}
 
@@ -198,13 +198,13 @@ export default function Desktop({ onBack }: DesktopProps) {
 
         {activeproject === "tracker" && (
           <div> 
-            <p className="text-slate-300">Details, tech stack, and demo links here.</p>
+            <p className="text-slate-300">This project is currently under development, please check again next time!</p>
           </div>
         )}
 
         {activeproject === "summarizer" && (
           <div> 
-            <p className="text-slate-300">Details, tech stack, and demo links chere.</p>
+            <p className="text-slate-300">This project is currently under development, please check again next time!.</p>
           </div>
         )}
 
