@@ -9,9 +9,26 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+
+      ticking = true;
+
+      window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 30);
+        ticking = false;
+      });
+    };
+
+    onScroll();
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const navbarTitles: Record<Exclude<navbarnames, null>, string> = {
@@ -24,32 +41,55 @@ export default function Navbar() {
     <>
       {activenav === null && (
         <header
-          className={`sticky top-0 z-50 animate-pop-up delay-1 flex flex-row items-center justify-between px-12 transition-all duration-300 ${
-            scrolled
-              ? "py-4 bg-[#171E2E]/80 backdrop-blur-md shadow-lg"
-              : "pt-10 pb-2"
-          }`}
+          className={`
+            sticky top-0 z-50
+            flex flex-row items-center justify-between
+            px-12
+            animate-pop-up delay-1
+            transition-[background-color,box-shadow,backdrop-filter] duration-300 ease-out
+            ${
+              scrolled
+                ? "bg-[#171E2E]/80 py-4 shadow-lg backdrop-blur-md"
+                : "bg-transparent pt-10 pb-2"
+            }
+          `}
         >
-          {/* Logo: subtly tilts & shrinks slightly on scroll */}
+          {/* LOGO AND NAME */}
           <div className="flex items-center gap-4">
             <img
-              className={`object-contain transition-transform duration-300 ${
-                scrolled ? "w-14 h-14 -rotate-6" : "w-20 h-20"
-              }`}
+              className={`
+                h-20 w-20 object-contain
+                transform-gpu
+                transition-transform duration-300 ease-out
+                ${
+                  scrolled
+                    ? "scale-[0.7] -rotate-6"
+                    : "scale-100 rotate-0"
+                }
+              `}
               src="/James_Nicdao_Logo.png"
               alt="Icon of James Nicdao"
             />
-            <p className="text-[#EEF2F6] text-[21px]">James Benidict</p>
+
+            <p className="text-[21px] text-[#EEF2F6]">
+              James Benidict
+            </p>
           </div>
 
+          {/* NAVIGATION */}
           <nav
-            className={`px-12 py-2.5 bg-[#465875] rounded-[40px] transition-all duration-300 ${
-              scrolled
-                ? "ring-1 ring-[#38B27E]/60 shadow-[0_0_20px_rgba(56,178,126,0.25)]"
-                : ""
-            }`}
+            className={`
+              rounded-[40px] bg-[#465875]
+              px-12 py-2.5
+              transition-[box-shadow] duration-300 ease-out
+              ${
+                scrolled
+                  ? "ring-1 ring-[#38B27E]/60 shadow-[0_0_20px_rgba(56,178,126,0.25)]"
+                  : ""
+              }
+            `}
           >
-            <ul className="flex flex-row items-center gap-16 justify-center">
+            <ul className="flex flex-row items-center justify-center gap-16">
               <li>
                 <a
                   href="#resume"
@@ -57,11 +97,12 @@ export default function Navbar() {
                     e.preventDefault();
                     setActiveNav("resume");
                   }}
-                  className="text-white text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
+                  className="inline-block text-[21px] text-white transition-all duration-200 hover:scale-120 hover:text-[#38B27E] active:scale-95"
                 >
                   Resume
                 </a>
               </li>
+
               <li>
                 <a
                   href="#github"
@@ -69,11 +110,12 @@ export default function Navbar() {
                     e.preventDefault();
                     setActiveNav("github");
                   }}
-                  className="text-white text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
+                  className="inline-block text-[21px] text-white transition-all duration-200 hover:scale-120 hover:text-[#38B27E] active:scale-95"
                 >
                   GitHub
                 </a>
               </li>
+
               <li>
                 <a
                   href="#contacts"
@@ -81,7 +123,7 @@ export default function Navbar() {
                     e.preventDefault();
                     setActiveNav("contacts");
                   }}
-                  className="text-white text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
+                  className="inline-block text-[21px] text-white transition-all duration-200 hover:scale-120 hover:text-[#38B27E] active:scale-95"
                 >
                   Contacts
                 </a>
@@ -89,15 +131,24 @@ export default function Navbar() {
             </ul>
           </nav>
 
+          {/* HIRE ME */}
           <a
             href="#contact"
-            className="bg-[#38B27E] text-[#071913] font-semibold text-[18px] px-15 py-2.5 rounded-[40px] whitespace-nowrap hover:opacity-90 hover:shadow-[0_0_15px_rgba(56,178,126,0.5)] transition-all duration-300"
+            className="
+              whitespace-nowrap rounded-[40px]
+              bg-[#38B27E] px-15 py-2.5
+              text-[18px] font-semibold text-[#071913]
+              transition-all duration-300
+              hover:opacity-90
+              hover:shadow-[0_0_15px_rgba(56,178,126,0.5)]
+            "
           >
             Hire Me
           </a>
         </header>
       )}
 
+      {/* MODALS */}
       <Modal
         isOpen={activenav !== null}
         onClose={() => setActiveNav(null)}
@@ -164,6 +215,7 @@ export default function Navbar() {
                 <rect width="20" height="16" x="2" y="4" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
+
               <span className="text-base font-medium">
                 nicdao.workacc@gmail.com
               </span>
@@ -184,6 +236,7 @@ export default function Navbar() {
               >
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
+
               <span className="text-base font-medium">
                 +63 915 415 1419
               </span>
