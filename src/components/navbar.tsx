@@ -56,9 +56,27 @@ export default function Navbar() {
         )}
 
         {activenav === "github" && (
-          <div> 
-            <p className="text-slate-300">Github pfp here.</p>
-          </div>
+        <div className="flex flex-col gap-4">
+
+            <div className="max-h-[75vh] overflow-y-auto rounded-[20px] border border-[#4B5873]">
+                <img
+                src="/GitHub.png"
+                alt="GitHub Profile of James Nicdao"
+                className="block h-auto w-full"
+                />
+            </div>
+
+            <div className="flex justify-end">
+                <a
+                href="https://github.com/Jamess-Nicc"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl bg-[#2CE69B] px-4 py-2 text-sm font-bold text-[#0A1320] transition-transform hover:scale-105"
+                >
+                Visit My GitHub
+                </a>
+            </div>
+        </div>
         )}
 
         {activenav === "contacts" && (
