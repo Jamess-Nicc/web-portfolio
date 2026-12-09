@@ -1,9 +1,9 @@
 
 @import "tailwindcss";
 
-/* =================================
+/* =====================================
    1. GLOBAL RESET
-================================= */
+===================================== */
 
 *,
 *::before,
@@ -11,63 +11,50 @@
   box-sizing: border-box;
 }
 
-html {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  scroll-behavior: smooth;
-}
-
+html,
 body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  width: 100%;
   background-color: #161E2F;
-  font-family: "Jockey One", sans-serif;
-
-  /* Prevent accidental horizontal scrolling */
-  overflow-x: hidden;
 }
 
-/* =================================
-   2. RESPONSIVE MEDIA
-================================= */
+@layer base {
+  body {
+    font-family: "Jockey One", sans-serif;
+  }
+}
 
+/* =====================================
+   2. GLOBAL RESPONSIVE SAFEGUARDS
+===================================== */
+
+/* Prevent media from exceeding their containers */
 img,
-video,
-svg {
+video {
   max-width: 100%;
 }
 
-/* =================================
-   3. RESPONSIVE TYPOGRAPHY
-================================= */
-
-h1 {
-  font-size: clamp(2rem, 5vw, 5rem);
+/* Allow long text to wrap instead of overflowing */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
 }
 
-h2 {
-  font-size: clamp(1.5rem, 3vw, 3rem);
+/* Prevent flex and grid children from forcing overflow */
+.flex > *,
+.grid > * {
+  min-width: 0;
 }
 
-p {
-  font-size: clamp(0.875rem, 1.2vw, 1.125rem);
-}
-
-/* =================================
-   4. RESPONSIVE CONTAINERS
-================================= */
-
-.container-responsive {
-  width: min(100% - 2rem, 1200px);
-  margin-inline: auto;
-}
-
-/* =================================
-   5. ANIMATIONS
-================================= */
+/* =====================================
+   3. ANIMATIONS
+===================================== */
 
 @keyframes popUp {
   0% {
@@ -100,19 +87,4 @@ p {
 
 .delay-4 {
   animation-delay: 0.55s;
-}
-
-/* =================================
-   6. ACCESSIBILITY
-================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
