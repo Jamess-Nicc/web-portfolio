@@ -43,7 +43,7 @@ export default function Navbar() {
           </div>
 
           <nav
-            className={`px-12 py-2.5 bg-[#576789] rounded-[40px] transition-all duration-300 ${
+            className={`px-12 py-2.5 bg-[#465875] rounded-[40px] transition-all duration-300 ${
               scrolled
                 ? "ring-1 ring-[#38B27E]/60 shadow-[0_0_20px_rgba(56,178,126,0.25)]"
                 : ""
@@ -57,7 +57,7 @@ export default function Navbar() {
                     e.preventDefault();
                     setActiveNav("resume");
                   }}
-                  className="text-[#EEF2F6] text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
+                  className="text-white text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
                 >
                   Resume
                 </a>
@@ -69,7 +69,7 @@ export default function Navbar() {
                     e.preventDefault();
                     setActiveNav("github");
                   }}
-                  className="text-[#EEF2F6] text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
+                  className="text-white text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
                 >
                   GitHub
                 </a>
@@ -81,7 +81,7 @@ export default function Navbar() {
                     e.preventDefault();
                     setActiveNav("contacts");
                   }}
-                  className="text-[#EEF2F6] text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
+                  className="text-white text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
                 >
                   Contacts
                 </a>
