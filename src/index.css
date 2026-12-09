@@ -7,7 +7,8 @@
 html, body {
   margin: 0;
   padding: 0;
-  min-height: 100vh;
+  width: 100%;
+  min-height: 100%;
   background-color: #161E2F;
 }
 
@@ -18,7 +19,6 @@ html, body {
 }
 
 
-@import "tailwindcss";
 
 @keyframes popUp {
   0% {
@@ -48,4 +48,10 @@ html, body {
 }
 .delay-4 {
   animation-delay: 0.55s;
+}
+
+img,
+svg,
+iframe {
+  max-width: 100%;
 }
