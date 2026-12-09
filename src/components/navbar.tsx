@@ -40,7 +40,7 @@ export default function Navbar() {
           <p className="text-[#EEF2F6] text-[21px]">James Benidict</p>
         </div>
 
-        {/* Center Pill: gains a glowing emerald border when sticky */}
+
         <nav
           className={`px-12 py-2.5 bg-[#576789] rounded-[40px] transition-all duration-300 ${
             scrolled
@@ -88,10 +88,10 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* Hire Me Button: dark text for WCAG contrast + subtle glow */}
+      
         <a
           href="#contact"
-          className="bg-[#38B27E] text-[#0A1320] font-semibold text-[18px] px-15 py-2.5 rounded-[40px] whitespace-nowrap hover:opacity-90 hover:shadow-[0_0_15px_rgba(56,178,126,0.5)] transition-all duration-300"
+          className="bg-[#38B27E] text-[#071913] font-semibold text-[18px] px-15 py-2.5 rounded-[40px] whitespace-nowrap hover:opacity-90 hover:shadow-[0_0_15px_rgba(56,178,126,0.5)] transition-all duration-300"
         >
           Hire Me
         </a>
