@@ -44,8 +44,14 @@ export default function Navbar() {
      <Modal isOpen={activenav !== null} onClose={() => setActiveNav(null)} title={activenav ? navbarTitles[activenav] : ""}>
 
         {activenav === "resume" && (
-          <div> 
-            <p className="text-slate-300">Resume pdf here.</p>
+          <div className="flex flex-col gap-4"> 
+            <iframe src="/Nicdao_James_Resume.pdf" title="Resume PDF" className="h-[75vh] w-full rounded-lg border border-[#4B5873]" />
+
+            <div className="flex justify-end">
+                <a href="/Nicdao_James_Resume.pdf" download="Nicdao_Resume.pdf" className="rounded-xl bg-[#2CE69B] px-4 py-2 text-sm font-bold text-[#0A1320] transition-transform hover:scale-105">
+                Download PDF
+                </a>
+            </div>
           </div>
         )}
 
