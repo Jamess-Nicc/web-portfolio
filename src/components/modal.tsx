@@ -1,13 +1,13 @@
 import React, { useEffect } from "react";
 
 interface ModalProps { //props to give modal so that the parent uses it and hands down behaviour to modal
-  isOpen: boolean;
-  onClose: () => void;
-  title: string;
-  children: React.ReactNode;
+  isOpen: boolean; //isOpen is a bool that returns value if called 
+  onClose: () => void; // returns no value, set that onClose is a function
+  title: string; //sets value of title to string to prevent mishandled value input
+  children: React.ReactNode; // represent anything react can render for dynamic modal usage
 }
 
-export default function Modal({ isOpen, onClose, title, children }: ModalProps) {
+export default function Modal({ isOpen, onClose, title, children }: ModalProps) { // passing in all modalprops to function
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
