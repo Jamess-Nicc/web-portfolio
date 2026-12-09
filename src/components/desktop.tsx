@@ -1,13 +1,17 @@
 import {useState, useEffect} from "react";
+import Modal from "./modal"; //modal import from modal.tsx 
 
 interface DesktopProps {
-  onBack: () => void;
+  onBack: () => void; //arrow func set to void because this returns no value and is a func
 }
+
+type projectId = "adna" | "airaa" | "tracker" | "summarizer" | null;
 
 export default function Desktop({ onBack }: DesktopProps) {
     const [time, setTime] = useState("")
+    const [activeproject, setActiveProject] = useState<projectId>(null);
 
-    useEffect(() => {
+    useEffect(() => { //runs automatically in background 
         const updateClock = () => {
             const now = new Date();
             setTime(
@@ -15,16 +19,26 @@ export default function Desktop({ onBack }: DesktopProps) {
                     hour: "numeric",
                     minute: "2-digit"
                 })
-            )
-        }
-    });
+            );
+        };
+        updateClock(); //set initial time quickly 
+        const interval = setInterval(updateClock, 1000) //updates every 1 sec
+        return () => clearInterval(interval) // cleans timer when click exit
+    }, []);
+
+    const projectTitles: Record<Exclude<projectId, null>, string> = {
+      adna: "A.D.N.A. Project",
+      airaa: "A.I.R.A.A. Project",
+      tracker: "AI Project Tracker",
+      summarizer: "AI Document / URL Summarizer Project",
+    }
 
   return (
     <div className=" pl-12 pt-10 flex flex-col items-start h-screen w-screen overflow-hidden bg-[#0A1320] p-8 text-[#EEF2F6]">
     
       <button
         type="button"
-        onClick={() => console.log("A.D.N.A. project clicked!")}
+        onClick={() => setActiveProject("adna")}
         className="w-36 group flex flex-col items-center gap-2.5 focus:outline-none"
       >
  
@@ -38,7 +52,7 @@ export default function Desktop({ onBack }: DesktopProps) {
 
       <button
         type="button"
-        onClick={() => console.log("A.D.N.A. project clicked!")}
+        onClick={() => setActiveProject("airaa")}
         className="w-36 group flex flex-col items-center gap-2.5 focus:outline-none"
       >
  
@@ -52,7 +66,7 @@ export default function Desktop({ onBack }: DesktopProps) {
 
       <button
         type="button"
-        onClick={() => console.log("A.D.N.A. project clicked!")}
+        onClick={() => setActiveProject("tracker")}
         className="w-36 group flex flex-col items-center gap-2.5 focus:outline-none"
       >
  
@@ -66,7 +80,7 @@ export default function Desktop({ onBack }: DesktopProps) {
 
       <button
         type="button"
-        onClick={() => console.log("A.D.N.A. project clicked!")}
+        onClick={() => setActiveProject("summarizer")}
         className="w-36 group flex flex-col items-center gap-2.5 focus:outline-none"
       >
  
@@ -77,6 +91,34 @@ export default function Desktop({ onBack }: DesktopProps) {
           AI Document / URL <br />Summarizer Project
         </span>
       </button>
+
+      <Modal isOpen={activeproject !== null} onClose={() => setActiveProject(null)} title={activeproject ? projectTitles[activeproject] : ""}>
+
+        {activeproject === "adna" && (
+          <div> 
+            <p className="text-slate-300">Details, tech stack, and demo links here.</p>
+          </div>
+        )}
+
+        {activeproject === "airaa" && (
+          <div> 
+            <p className="text-slate-300">Details, tech stack, and demo links here.</p>
+          </div>
+        )}
+
+        {activeproject === "tracker" && (
+          <div> 
+            <p className="text-slate-300">Details, tech stack, and demo links here.</p>
+          </div>
+        )}
+
+        {activeproject === "summarizer" && (
+          <div> 
+            <p className="text-slate-300">Details, tech stack, and demo links chere.</p>
+          </div>
+        )}
+
+      </Modal>
 
 
       <footer className="fixed bottom-0 left-0 right-0 z-50 flex h-16 w-full items-center justify-between bg-[#4B5873] px-6 shadow-2xl">
