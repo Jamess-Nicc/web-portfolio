@@ -1,3 +1,4 @@
+
 import Modal from "./modal";
 import { useState, useEffect } from "react";
 
@@ -21,83 +22,83 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-50 animate-pop-up delay-1 flex flex-row items-center justify-between px-12 transition-all duration-300 ${
-          scrolled
-            ? "py-4 bg-[#171E2E]/80 backdrop-blur-md shadow-lg"
-            : "pt-10 pb-2"
-        }`}
-      >
-        {/* Logo: subtly tilts & shrinks slightly on scroll */}
-        <div className="flex items-center gap-4">
-          <img
-            className={`object-contain transition-transform duration-300 ${
-              scrolled ? "w-14 h-14 -rotate-6" : "w-20 h-20"
-            }`}
-            src="/James_Nicdao_Logo.png"
-            alt="Icon of James Nicdao"
-          />
-          <p className="text-[#EEF2F6] text-[21px]">James Benidict</p>
-        </div>
-
-
-        <nav
-          className={`px-12 py-2.5 bg-[#576789] rounded-[40px] transition-all duration-300 ${
+      {activenav === null && (
+        <header
+          className={`sticky top-0 z-50 animate-pop-up delay-1 flex flex-row items-center justify-between px-12 transition-all duration-300 ${
             scrolled
-              ? "ring-1 ring-[#38B27E]/60 shadow-[0_0_20px_rgba(56,178,126,0.25)]"
-              : ""
+              ? "py-4 bg-[#171E2E]/80 backdrop-blur-md shadow-lg"
+              : "pt-10 pb-2"
           }`}
         >
-          <ul className="flex flex-row items-center gap-16 justify-center">
-            <li>
-              <a
-                href="#resume"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setActiveNav("resume");
-                }}
-                className="text-[#EEF2F6] text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
-              >
-                Resume
-              </a>
-            </li>
-            <li>
-              <a
-                href="#github"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setActiveNav("github");
-                }}
-                className="text-[#EEF2F6] text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
-              >
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contacts"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setActiveNav("contacts");
-                }}
-                className="text-[#EEF2F6] text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
-              >
-                Contacts
-              </a>
-            </li>
-          </ul>
-        </nav>
+          {/* Logo: subtly tilts & shrinks slightly on scroll */}
+          <div className="flex items-center gap-4">
+            <img
+              className={`object-contain transition-transform duration-300 ${
+                scrolled ? "w-14 h-14 -rotate-6" : "w-20 h-20"
+              }`}
+              src="/James_Nicdao_Logo.png"
+              alt="Icon of James Nicdao"
+            />
+            <p className="text-[#EEF2F6] text-[21px]">James Benidict</p>
+          </div>
 
-      
-        <a
-          href="#contact"
-          className="bg-[#38B27E] text-[#071913] font-semibold text-[18px] px-15 py-2.5 rounded-[40px] whitespace-nowrap hover:opacity-90 hover:shadow-[0_0_15px_rgba(56,178,126,0.5)] transition-all duration-300"
-        >
-          Hire Me
-        </a>
-      </header>
+          <nav
+            className={`px-12 py-2.5 bg-[#576789] rounded-[40px] transition-all duration-300 ${
+              scrolled
+                ? "ring-1 ring-[#38B27E]/60 shadow-[0_0_20px_rgba(56,178,126,0.25)]"
+                : ""
+            }`}
+          >
+            <ul className="flex flex-row items-center gap-16 justify-center">
+              <li>
+                <a
+                  href="#resume"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActiveNav("resume");
+                  }}
+                  className="text-[#EEF2F6] text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
+                >
+                  Resume
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#github"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActiveNav("github");
+                  }}
+                  className="text-[#EEF2F6] text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#contacts"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActiveNav("contacts");
+                  }}
+                  className="text-[#EEF2F6] text-[21px] hover:scale-120 active:scale-95 hover:text-[#38B27E] transition-all duration-200 inline-block"
+                >
+                  Contacts
+                </a>
+              </li>
+            </ul>
+          </nav>
 
-            <Modal
+          <a
+            href="#contact"
+            className="bg-[#38B27E] text-[#071913] font-semibold text-[18px] px-15 py-2.5 rounded-[40px] whitespace-nowrap hover:opacity-90 hover:shadow-[0_0_15px_rgba(56,178,126,0.5)] transition-all duration-300"
+          >
+            Hire Me
+          </a>
+        </header>
+      )}
+
+      <Modal
         isOpen={activenav !== null}
         onClose={() => setActiveNav(null)}
         title={activenav ? navbarTitles[activenav] : ""}
@@ -183,12 +184,13 @@ export default function Navbar() {
               >
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
-              <span className="text-base font-medium">+63 915 415 1419</span>
+              <span className="text-base font-medium">
+                +63 915 415 1419
+              </span>
             </a>
           </div>
         )}
       </Modal>
-
     </>
   );
 }
