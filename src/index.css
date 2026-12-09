@@ -1,18 +1,10 @@
-
 @import "tailwindcss";
 
-/* =====================================
-   1. GLOBAL RESET
-===================================== */
-
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
 }
 
-html,
-body {
+html, body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
@@ -25,43 +17,14 @@ body {
   }
 }
 
-/* =====================================
-   2. GLOBAL RESPONSIVE SAFEGUARDS
-===================================== */
 
-/* Prevent media from exceeding their containers */
-img,
-video {
-  max-width: 100%;
-}
-
-/* Allow long text to wrap instead of overflowing */
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  overflow-wrap: break-word;
-}
-
-/* Prevent flex and grid children from forcing overflow */
-.flex > *,
-.grid > * {
-  min-width: 0;
-}
-
-/* =====================================
-   3. ANIMATIONS
-===================================== */
+@import "tailwindcss";
 
 @keyframes popUp {
   0% {
     opacity: 0;
     transform: translateY(24px) scale(0.97);
   }
-
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -69,22 +32,20 @@ h6 {
 }
 
 .animate-pop-up {
-  opacity: 0;
+  opacity: 0; 
   animation: popUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
 
 .delay-1 {
   animation-delay: 0.1s;
 }
-
 .delay-2 {
   animation-delay: 0.25s;
 }
-
 .delay-3 {
   animation-delay: 0.4s;
 }
-
 .delay-4 {
   animation-delay: 0.55s;
 }
