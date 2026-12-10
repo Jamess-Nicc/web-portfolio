@@ -43,24 +43,26 @@ export default function Navbar() {
         <header
           className={`
             sticky top-0 z-50
-            flex flex-row items-center justify-between
-            px-12
+            flex flex-wrap flex-row items-center justify-between
+            gap-y-3
+            px-4 sm:px-6 md:flex-nowrap md:gap-y-0 md:px-12
             animate-pop-up delay-1
             transition-[background-color,box-shadow,backdrop-filter] duration-300 ease-out
             ${
               scrolled
-                ? "bg-[#171E2E]/80 py-4 shadow-lg backdrop-blur-md"
-                : "bg-transparent pt-10 pb-2"
+                ? "bg-[#171E2E]/80 py-3 shadow-lg backdrop-blur-md md:py-4"
+                : "bg-transparent pt-5 pb-3 md:pt-10 md:pb-2"
             }
           `}
         >
           {/* LOGO AND NAME */}
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3 md:gap-4">
             <img
               className={`
-                h-20 w-20 object-contain
+                h-12 w-12 object-contain
                 transform-gpu
                 transition-transform duration-300 ease-out
+                sm:h-14 sm:w-14 md:h-20 md:w-20
                 ${
                   scrolled
                     ? "scale-[0.7] -rotate-6"
@@ -71,17 +73,37 @@ export default function Navbar() {
               alt="Icon of James Nicdao"
             />
 
-            <p className="text-[21px] text-[#EEF2F6]">
+            <p className="whitespace-nowrap text-[15px] text-[#EEF2F6] sm:text-[18px] md:text-[21px]">
               James Benidict
             </p>
           </div>
 
+          {/* HIRE ME */}
+          <a
+            href="#contact"
+            className="
+              order-2 whitespace-nowrap rounded-[40px]
+              bg-[#38B27E] px-5 py-2
+              text-[13px] font-semibold text-[#071913]
+              transition-all duration-300
+              hover:opacity-90
+              hover:shadow-[0_0_15px_rgba(56,178,126,0.5)]
+              sm:px-7 sm:text-[15px]
+              md:order-none md:px-15 md:py-2.5 md:text-[18px]
+            "
+          >
+            Hire Me
+          </a>
+
           {/* NAVIGATION */}
           <nav
             className={`
+              order-3 basis-full
               rounded-[40px] bg-[#465875]
-              px-12 py-2.5
+              px-5 py-2
               transition-[box-shadow] duration-300 ease-out
+              sm:px-8
+              md:order-none md:basis-auto md:px-12 md:py-2.5
               ${
                 scrolled
                   ? "ring-1 ring-[#38B27E]/60 shadow-[0_0_20px_rgba(56,178,126,0.25)]"
@@ -89,7 +111,7 @@ export default function Navbar() {
               }
             `}
           >
-            <ul className="flex flex-row items-center justify-center gap-16">
+            <ul className="flex flex-row items-center justify-center gap-8 sm:gap-12 md:gap-16">
               <li>
                 <a
                   href="#resume"
@@ -97,7 +119,7 @@ export default function Navbar() {
                     e.preventDefault();
                     setActiveNav("resume");
                   }}
-                  className="inline-block text-[21px] text-white transition-all duration-200 hover:scale-120 hover:text-[#38B27E] active:scale-95"
+                  className="inline-block whitespace-nowrap text-[14px] text-white transition-all duration-200 hover:scale-120 hover:text-[#38B27E] active:scale-95 sm:text-[16px] md:text-[21px]"
                 >
                   Resume
                 </a>
@@ -110,7 +132,7 @@ export default function Navbar() {
                     e.preventDefault();
                     setActiveNav("github");
                   }}
-                  className="inline-block text-[21px] text-white transition-all duration-200 hover:scale-120 hover:text-[#38B27E] active:scale-95"
+                  className="inline-block whitespace-nowrap text-[14px] text-white transition-all duration-200 hover:scale-120 hover:text-[#38B27E] active:scale-95 sm:text-[16px] md:text-[21px]"
                 >
                   GitHub
                 </a>
@@ -123,28 +145,13 @@ export default function Navbar() {
                     e.preventDefault();
                     setActiveNav("contacts");
                   }}
-                  className="inline-block text-[21px] text-white transition-all duration-200 hover:scale-120 hover:text-[#38B27E] active:scale-95"
+                  className="inline-block whitespace-nowrap text-[14px] text-white transition-all duration-200 hover:scale-120 hover:text-[#38B27E] active:scale-95 sm:text-[16px] md:text-[21px]"
                 >
                   Contacts
                 </a>
               </li>
             </ul>
           </nav>
-
-          {/* HIRE ME */}
-          <a
-            href="#contact"
-            className="
-              whitespace-nowrap rounded-[40px]
-              bg-[#38B27E] px-15 py-2.5
-              text-[18px] font-semibold text-[#071913]
-              transition-all duration-300
-              hover:opacity-90
-              hover:shadow-[0_0_15px_rgba(56,178,126,0.5)]
-            "
-          >
-            Hire Me
-          </a>
         </header>
       )}
 
@@ -159,7 +166,7 @@ export default function Navbar() {
             <iframe
               src="/Nicdao_James_Resume.pdf"
               title="Resume PDF"
-              className="h-[75vh] w-full rounded-lg border border-[#4B5873]"
+              className="h-[65vh] w-full rounded-lg border border-[#4B5873] sm:h-[75vh]"
             />
 
             <div className="flex justify-end">
@@ -176,7 +183,7 @@ export default function Navbar() {
 
         {activenav === "github" && (
           <div className="flex flex-col gap-4">
-            <div className="max-h-[75vh] overflow-y-auto rounded-[20px] border border-[#4B5873]">
+            <div className="max-h-[65vh] overflow-y-auto rounded-[20px] border border-[#4B5873] sm:max-h-[75vh]">
               <img
                 src="/GitHub.png"
                 alt="GitHub Profile of James Nicdao"
@@ -216,7 +223,7 @@ export default function Navbar() {
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
 
-              <span className="text-base font-medium">
+              <span className="break-all text-sm font-medium sm:text-base">
                 nicdao.workacc@gmail.com
               </span>
             </a>
@@ -237,7 +244,7 @@ export default function Navbar() {
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
 
-              <span className="text-base font-medium">
+              <span className="text-sm font-medium sm:text-base">
                 +63 915 415 1419
               </span>
             </a>

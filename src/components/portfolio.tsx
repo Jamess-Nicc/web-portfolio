@@ -15,35 +15,59 @@ export default function Portfolio({ onLaunch }: PorfolioProps) {
     }
 
     return (
-        <div className="relative min-h-screen w-full overflow-x-hidden md:h-screen md:overflow-hidden">
+        <div className="relative min-h-screen min-h-[100dvh] w-full overflow-x-hidden md:h-screen md:overflow-hidden">
 
             {/* INTRODUCTION */}
             <div className="pointer-events-none relative z-10 mx-0 px-4 pt-8 sm:px-6 md:m-10 md:p-10">
 
                 {/* DEVELOPER ROLE BADGES */}
-                <div className="animate-pop-up delay-1 mb-2 mt-8 h-10 inline-flex max-w-full flex-wrap items-center gap-1 rounded-[40px] bg-[#465875] p-1 px-3 sm:mt-12 sm:gap-3 sm:px-5 md:mt-30">
+                <div className="
+                    animate-pop-up delay-1
+                    mb-2 mt-8
+                    inline-flex min-h-10 max-w-full flex-wrap items-center
+                    gap-1 rounded-[40px] bg-[#465875] p-1 px-3
+                    sm:mt-12 sm:gap-3 sm:px-5
+                    md:mt-30
+                ">
 
-                    <p className="px-2 text-[18px] text-white sm:px-5 sm:text-[18px]">
+                    <p className="px-2 text-[13px] text-white sm:px-5 sm:text-[18px]">
                         Full Stack Developer
                     </p>
 
-                    <p className="px-2 text-[18px] text-white sm:px-5 sm:text-[18px]">
+                    <p className="px-2 text-[13px] text-white sm:px-5 sm:text-[18px]">
                         AI Automation Developer
                     </p>
 
                 </div>
 
                 {/* NAME */}
-                <p className="animate-pop-up delay-2 pt-3 m-2 mt-5 text-[clamp(2rem,8vw,4.375rem)] font-semibold leading-tight text-[#EEF2F6] sm:m-5">
+                <p className="
+                    animate-pop-up delay-2
+                    m-2 mt-5 pt-3
+                    text-[clamp(2rem,8vw,4.375rem)]
+                    font-semibold leading-tight text-[#EEF2F6]
+                    sm:m-5
+                ">
                     JAMES BENIDICT
                 </p>
 
-                <p className="animate-pop-up delay-2 pb-2  m-2 text-[clamp(2.5rem,9vw,4.375rem)] font-semibold leading-tight text-[#38B27E] sm:m-5">
+                <p className="
+                    animate-pop-up delay-2
+                    m-2 pb-2
+                    text-[clamp(2.5rem,9vw,4.375rem)]
+                    font-semibold leading-tight text-[#38B27E]
+                    sm:m-5
+                ">
                     NICDAO
                 </p>
 
                 {/* INTRODUCTION */}
-                <p className="animate-pop-up delay-3 m-2 mt-4 max-w-[550px] text-sm font-semibold leading-relaxed text-[#EEF2F6] sm:m-5 sm:text-base md:text-[20px]">
+                <p className="
+                    animate-pop-up delay-3
+                    m-2 mt-4 max-w-[550px]
+                    text-sm font-semibold leading-relaxed text-[#EEF2F6]
+                    sm:m-5 sm:text-base md:text-[20px]
+                ">
                     Modern problems require <span className="text-[#38B27E]">innovative solutions.</span>
                     <br />
                     And <span className="text-[#38B27E]">I am</span> that
@@ -89,7 +113,13 @@ export default function Portfolio({ onLaunch }: PorfolioProps) {
                 ">
 
                     {/* MONITOR STAND NECK */}
-                    <div className="absolute left-1/2 top-full h-[35px] w-[28px] -translate-x-1/2 bg-[#080D1A] sm:h-[55px] sm:w-[42px] md:h-[55px]" />
+                    <div className="
+                        absolute left-1/2 top-full
+                        h-[35px] w-[28px]
+                        -translate-x-1/2 bg-[#080D1A]
+                        sm:h-[55px] sm:w-[42px]
+                        md:h-[55px]
+                    " />
 
                     {/* SUBTLE HANGING CABLE */}
                     <svg
@@ -107,10 +137,20 @@ export default function Portfolio({ onLaunch }: PorfolioProps) {
                     </svg>
 
                     {/* MONITOR SCREEN */}
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-2 border border-[#3D765E] bg-[#0C1D18] sm:gap-3 md:gap-4">
+                    <div className="
+                        flex h-full w-full flex-col
+                        items-center justify-center
+                        gap-2 border border-[#3D765E]
+                        bg-[#0C1D18]
+                        sm:gap-3 md:gap-4
+                    ">
 
                         {/* TERMINAL TEXT */}
-                        <div className="font-mono text-[10px] font-semibold leading-relaxed tracking-wide text-[#EEF2F6] sm:text-[12px] md:text-[13px]">
+                        <div className="
+                            font-mono text-[9px] font-semibold
+                            leading-relaxed tracking-wide text-[#EEF2F6]
+                            sm:text-[12px] md:text-[13px]
+                        ">
 
                             <p className="mb-1">
                                 &gt; system: ready
@@ -130,7 +170,7 @@ export default function Portfolio({ onLaunch }: PorfolioProps) {
                                 pointer-events-auto relative z-10
                                 cursor-pointer rounded-full
                                 bg-[#38B27E] px-4 py-2
-                                text-[11px] font-bold text-[#071913]
+                                text-[10px] font-bold text-[#071913]
                                 shadow-[0_0_20px_rgba(38,156,119,0.45)]
                                 transition-all duration-200
                                 hover:scale-110 hover:bg-[#45C990]
