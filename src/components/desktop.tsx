@@ -6,7 +6,7 @@ interface DesktopProps {
   onBack: () => void;
 }
 
-type projectId = "adna" | "airaa" | "tracker" | "summarizer" | null;
+type projectId = "adna" | "airaa" | "tracker" | "chicky" | "summarizer" | null;
 
 export default function Desktop({ onBack }: DesktopProps) {
     const [time, setTime] = useState("");
@@ -35,7 +35,8 @@ export default function Desktop({ onBack }: DesktopProps) {
     const projectTitles: Record<Exclude<projectId, null>, string> = {
       adna: "A.D.N.A. Project",
       airaa: "A.I.R.A.A. Project",
-      tracker: "AI Project Tracker",
+      tracker: "AI project and schedule tracker",
+      chicky: "Client Discord Bot Commission",
       summarizer: "AI Document / URL Summarizer Project",
     };
 
@@ -51,9 +52,9 @@ export default function Desktop({ onBack }: DesktopProps) {
         icon: "airaa",
       },
       {
-        id: "tracker" as const,
-        label: "AI Project Tracker",
-        icon: "tracker",
+        id: "chicky" as const,
+        label: "Chicky Discord Bot",
+        icon: "chicky",
       },
       {
         id: "summarizer" as const,
@@ -317,11 +318,172 @@ export default function Desktop({ onBack }: DesktopProps) {
             </div>
           )}
 
-          {activeproject === "tracker" && (
-            <div>
+          {activeproject === "chicky" && (
+            <div className="flex flex-col gap-5">
+
               <p className="text-sm text-slate-300">
-                This project is currently under development, please check again next time!
+                Chicky Discord Bot showcase, click any image to expand.
               </p>
+
+              {/* PROJECT IMAGE GRID */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                {[
+                  { src: "/Discord_Bot_One.png", label: "1. Client Interaction & Updates" },
+                  { src: "/Discord_Bot_Two.png", label: "2. ?Case command feature" },
+                  { src: "/Discord_Bot_Three.png", label: "3. Levelling and Rank system" },
+                  { src: "/Discord_Bot_Four.png", label: "4. ?Help feature client server test" },
+                ].map((item) => (
+
+                  <button
+                    key={item.src}
+                    type="button"
+                    onClick={() => setPreviewImage(item)}
+                    className="
+                      group cursor-zoom-in
+                      overflow-hidden rounded-xl
+                      border border-[#4B5873]
+                      bg-[#0A1320] text-left
+                      transition-all
+                      hover:border-[#2CE69B]
+                    "
+                  >
+
+                    <div className="relative overflow-hidden">
+
+                      <img
+                        src={item.src}
+                        alt={item.label}
+                        className="
+                          h-40 w-full object-cover
+                          transition-transform duration-300
+                          group-hover:scale-105
+                          sm:h-44
+                        "
+                      />
+
+                      <span className="
+                        absolute bottom-2 right-2
+                        rounded-md bg-black/70
+                        px-2 py-0.5
+                        text-[10px] font-semibold
+                        text-[#2CE69B]
+                        opacity-0 transition-opacity
+                        group-hover:opacity-100
+                      ">
+                        Click to enlarge
+                      </span>
+
+                    </div>
+
+                    <p className="p-3 text-center text-xs font-semibold text-slate-200">
+                      {item.label}
+                    </p>
+
+                  </button>
+
+                ))}
+
+              </div>
+
+              {/* GOOGLE DRIVE BUTTON */}
+              <div className="flex justify-end pt-1">
+
+                <a
+                  href="https://drive.google.com/drive/folders/1zrJp8m0HoNzx-_g2Si3ngOzTS6EBCrBt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+                    flex items-center justify-center gap-2
+                    rounded-xl bg-[#2CE69B]
+                    px-4 py-2.5
+                    text-center text-xs font-bold
+                    text-[#0A1320]
+                    transition-transform
+                    hover:scale-105 active:scale-95
+                    sm:px-5 sm:text-sm
+                  "
+                >
+                  <span>View Demos on Google Drive</span>
+
+                  <svg
+                    className="h-4 w-4 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+
+                </a>
+
+              </div>
+
+              {/* ENLARGED IMAGE LIGHTBOX */}
+              {previewImage && (
+                <div
+                  onClick={() => setPreviewImage(null)}
+                  className="
+                    fixed inset-0 z-50
+                    flex cursor-zoom-out
+                    flex-col items-center justify-center
+                    bg-black/85
+                    p-3 sm:p-6
+                    backdrop-blur-xs
+                  "
+                >
+
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="
+                      relative flex
+                      max-h-[90vh] max-h-[90dvh]
+                      w-full max-w-5xl
+                      cursor-default flex-col
+                      items-center gap-3
+                    "
+                  >
+
+                    <button
+                      type="button"
+                      onClick={() => setPreviewImage(null)}
+                      className="
+                        self-end rounded-full
+                        bg-[#2CE69B] px-3 py-2
+                        text-xs font-black
+                        text-[#0A1320]
+                        transition-transform
+                        hover:scale-105
+                      "
+                    >
+                      ✕ Close Preview
+                    </button>
+
+                    <img
+                      src={previewImage.src}
+                      alt={previewImage.label}
+                      className="
+                        max-h-[72vh] max-h-[72dvh]
+                        w-auto max-w-full
+                        rounded-xl border border-[#4B5873]
+                        object-contain shadow-2xl
+                        sm:rounded-2xl
+                      "
+                    />
+
+                    <p className="text-center text-xs font-bold text-white sm:text-sm">
+                      {previewImage.label}
+                    </p>
+
+                  </div>
+                </div>
+              )}
+
             </div>
           )}
 
@@ -337,7 +499,7 @@ export default function Desktop({ onBack }: DesktopProps) {
 
         {/* BOTTOM TASKBAR */}
         <footer className="
-          fixed bottom-0 left-0 right-0 z-50
+          fixed bottom-0 left-0 right-0 z-30
           flex h-14 w-full
           items-center justify-between
           gap-2

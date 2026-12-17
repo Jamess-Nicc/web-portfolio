@@ -164,7 +164,7 @@ export default function Navbar() {
         {activenav === "resume" && (
           <div className="flex flex-col gap-4">
             <iframe
-              src="/Nicdao_James_Resume.pdf"
+              src="/James_Benidict_Nicdao_Resume.pdf"
               title="Resume PDF"
               className="h-[65vh] w-full rounded-lg border border-[#4B5873] sm:h-[75vh]"
             />
