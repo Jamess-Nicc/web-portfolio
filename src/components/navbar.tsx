@@ -171,7 +171,7 @@ export default function Navbar() {
 
             <div className="flex justify-end">
               <a
-                href="/Nicdao_James_Resume.pdf"
+                href="/James_Benidict_Nicdao_Resume.pdf"
                 download="Nicdao_Resume.pdf"
                 className="rounded-xl bg-[#2CE69B] px-4 py-2 text-sm font-bold text-[#0A1320] transition-transform hover:scale-105"
               >
